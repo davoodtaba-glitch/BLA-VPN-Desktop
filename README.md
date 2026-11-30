@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Windows desktop client</strong> for VLESS / VMess / Trojan / Shadowsocks<br>
-  TUN · system proxy · TLS fragment · subscriptions
+  TUN · system proxy · TLS fragment · subscriptions · Wi-Fi hotspot
 </p>
 
 <p align="center">
@@ -28,9 +28,11 @@
 - **TUN** full-system VPN (TAP-Windows) or **Proxy** / **None**
 - VLESS, VMess, Trojan, Shadowsocks, REALITY, XHTTP, gRPC
 - TLS fragment (anti-DPI) presets + custom packets / length / interval
+- **Wi-Fi hotspot** — share the VPN with phones and other devices, leak-free DNS
 - Subscriptions with traffic & expiry, import links / JSON
-- Live speed, session + lifetime totals, public IP & country
-- System tray, run at Windows startup, EN / FA UI
+- Live speed wave, session + lifetime totals, public IP & country
+- DNS presets (Cloudflare, Google, Quad9, AdGuard, …)
+- System tray (green/red icon), run at Windows startup, EN / FA UI
 - Connectivity tests (Iran / Google) and in-app GitHub update check
 
 ## Requirements
@@ -55,12 +57,27 @@ No installer required. Settings live next to the exe (`data\`).
 | **Proxy** | Windows system proxy → local HTTP inbound. No admin. |
 | **None** | Local SOCKS/HTTP only — point apps at the ports in Settings. |
 
+## Share the VPN over Wi-Fi (hotspot)
+
+1. Connect with **TUN** mode
+2. **Settings → Share VPN (Wi-Fi hotspot) → Start hotspot**
+3. Join the Wi‑Fi network from your phone — it rides the VPN automatically
+4. The hotspot stops by itself when the VPN disconnects or the app exits
+
 ## Quick start
 
 1. **Import** a `vless://` / `vmess://` / `trojan://` / `ss://` link or subscription URL  
 2. Pick the config on Home  
 3. Choose **TUN** or **Proxy**  
 4. Tap the shield to connect  
+
+## What's new
+
+- **1.3.11** — Wi-Fi hotspot: share the TUN VPN with your phone; hotspot DNS is answered by the app's own resolvers (no ISP leak)
+- **1.3.9** — internet no longer stays broken after a Windows restart until the VPN is connected once
+- **1.3.6** — tray icon turns green when connected, red when disconnected
+
+Full notes in each [release](https://github.com/davoodtaba-glitch/BLA-VPN-Desktop/releases).
 
 ## Links
 
@@ -70,6 +87,3 @@ No installer required. Settings live next to the exe (`data\`).
 ## License
 
 Use at your own risk. You are responsible for complying with local laws.
-
-## v1.3
-support for psiphon
